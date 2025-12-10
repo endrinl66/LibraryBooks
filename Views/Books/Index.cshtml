@@ -1,0 +1,43 @@
+﻿@model IEnumerable<LibraryBooks.Models.Book>
+
+@{
+    ViewData["Title"] = "Library Books";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Borrowed Books</h2>
+        <a asp-action="Create" class="btn btn-primary">Add New Book</a>
+    </div>
+
+    <p class="text-muted">
+        Books are ordered by due date (earliest due date first).
+    </p>
+
+    <table class="table table-striped table-hover table-responsive">
+        <thead class="table-light">
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Subject</th>
+                <th>Due Date</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>@item.Author</td>
+                <td>@item.SubjectName</td>
+                <td>@item.DueDate.ToString("yyyy-MM-dd")</td>
+                <td class="text-end">
+                    <a asp-action="Edit" asp-route-id="@item.BookId" class="btn btn-sm btn-warning me-1">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.BookId" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
